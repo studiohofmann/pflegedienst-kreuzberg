@@ -1,9 +1,9 @@
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { IMPRESSUM_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 
 export default async function Impressum() {
-  const impressum = await client.fetch(IMPRESSUM_QUERY);
+  const { data: impressum } = await sanityFetch({ query: IMPRESSUM_QUERY });
 
   return (
     <section>

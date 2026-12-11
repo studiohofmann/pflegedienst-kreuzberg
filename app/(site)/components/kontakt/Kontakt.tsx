@@ -1,9 +1,9 @@
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { KONTAKT_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 
 export default async function Kontakt() {
-  const kontakt = await client.fetch(KONTAKT_QUERY);
+  const { data: kontakt } = await sanityFetch({ query: KONTAKT_QUERY });
 
   return (
     <>

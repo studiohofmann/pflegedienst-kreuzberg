@@ -1,6 +1,7 @@
 // app/site/layout.tsx
 import Header from "./components/header/Header";
 import Footer from "./components/Footer";
+import { SanityLive } from "@/sanity/lib/live";
 import "../globals.css"; // falls du globale Styles einbeziehen willst
 
 export default function SiteLayout({
@@ -13,6 +14,7 @@ export default function SiteLayout({
       <Header />
       <main>{children}</main>
       <Footer />
+      <SanityLive />
     </div>
   );
 }

@@ -1,9 +1,9 @@
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { ADRESSE_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 
 export default async function Adresse() {
-  const adresse = await client.fetch(ADRESSE_QUERY);
+  const { data: adresse } = await sanityFetch({ query: ADRESSE_QUERY });
 
   return (
     <>

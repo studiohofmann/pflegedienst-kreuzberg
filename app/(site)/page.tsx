@@ -1,4 +1,4 @@
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { HOME_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 import SanityImage from "./reuseable-components/SanityImage";
@@ -6,7 +6,7 @@ import Kontakt from "./components/kontakt/Kontakt";
 import ContactForm from "./components/kontakt/ContactForm";
 
 export default async function Home() {
-  const home = await client.fetch(HOME_QUERY);
+  const { data: home } = await sanityFetch({ query: HOME_QUERY });
 
   return (
     <div className="space-y-16">
